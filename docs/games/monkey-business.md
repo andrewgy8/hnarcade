@@ -7,7 +7,7 @@ dateAdded: 2026-11-16
 submissionMethod: scraped
 hnId: 50517162
 points: 1
-sidebar_position: 164
+sidebar_position: 196
 ---
 
 # Monkey Business

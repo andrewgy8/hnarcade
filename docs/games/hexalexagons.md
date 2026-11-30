@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50484579
 points: 21
 screenshot: /img/games/hexalexagons.png
-sidebar_position: 49
+sidebar_position: 44
 ---
 
 # Hexalexagons
