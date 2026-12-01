@@ -257,7 +257,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: `Thanks for submitting! A pull request has been created: #${process.env.PR_NUMBER}\n\nWe'll review and merge it to add this game to the directory.`
+              body: `Thanks for submitting! A pull request has been created: #${process.env.PR_NUMBER}\n\nWe'll review and merge it to add this game to the directory.\n\nEach month the top games by HN points go out in the HN Arcade newsletter. Subscribe at https://hnarcade.com/newsletter to see if yours makes it.`
             });
         env:
           PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}

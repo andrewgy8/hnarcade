@@ -6,12 +6,12 @@ export default function Newsletter(): ReactNode {
   return (
     <Layout
       title="Newsletter"
-      description="Subscribe to get the week's best indie games from Hacker News.">
+      description="Subscribe to get the month's best indie games from Hacker News.">
       <main className={styles.container}>
         <div className={styles.content}>
           <h1 className={styles.title}>Newsletter</h1>
           <p className={styles.description}>
-            Get the week's best indie games from Hacker News delivered to your inbox.
+            Get the month's best indie games from Hacker News delivered to your inbox.
           </p>
           <form
             action="https://buttondown.email/api/emails/embed-subscribe/andrewgy8"
