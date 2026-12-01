@@ -119,6 +119,7 @@ Tags should be lowercase. Common tags: `puzzle`, `strategy`, `arcade`, `sandbox`
 - `npm run update-points` — fetch current HN points for all games (add `-- --dry-run` to preview, `-- --all` to force update even if points exist, `-- --recent-days=14` to only update games from past 14 days)
 - `npm run fix-pages` — fix game detail pages to remove intro text duplication and add metadata (HN points, date added, tags) to tables
 - `npm run clean-descriptions` — clean game descriptions by removing "Show HN:" prefixes, "Discovered via HN scraper" suffixes, and adding submissionMethod field
+- `npm run newsletter` — rank games added since the last issue by live HN points, with top HN comments and stats (add `-- --since=YYYY-MM-DD --until=YYYY-MM-DD` for a custom window)
 - `npm run clean-about` — clean About sections in game files by removing "Show HN:" prefixes and "Discovered via HN scraper" suffixes
 
 ## Deployment
@@ -127,11 +128,13 @@ GitHub Pages via GitHub Actions. Pushes to `main` trigger a build and deploy to 
 
 ## Newsletter
 
-The site has a newsletter signup page at `/newsletter` that uses [Buttondown](https://buttondown.email) for email collection. Subscribers receive weekly curated indie games from Hacker News. The signup form posts directly to Buttondown's embed API at `https://buttondown.email/api/emails/embed-subscribe/andrewgy8`.
+The site has a newsletter signup page at `/newsletter` that uses [Buttondown](https://buttondown.email) for email collection. Subscribers receive a monthly email with the best indie games added that month, ranked by HN points (see `newsletters/GENERATE_NEWSLETTER.md`). The signup form posts directly to Buttondown's embed API at `https://buttondown.email/api/emails/embed-subscribe/andrewgy8`.
 
 Newsletter integration points:
 - Newsletter page: `src/pages/newsletter.tsx`
 - Dismissible banner: `src/components/NewsletterBanner/` (appears on first visit, uses localStorage to track dismissal)
+- Game page signup: `src/components/GameNewsletterSignup/`, rendered at the bottom of every game page by `src/theme/DocItem/Layout`; fires a `newsletter_signup` GA event
+- Submission comment: `create-game-pr.yml` links submitters to `/newsletter`
 - Archive link: `https://buttondown.com/andrewgy8/archive`
 
 ## Visual Assets

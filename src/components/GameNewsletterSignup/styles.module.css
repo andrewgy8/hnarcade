@@ -1,0 +1,80 @@
+.signup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 102, 0, 0.35);
+  border-left: 4px solid #ff6600;
+  border-radius: 6px;
+  background: rgba(255, 102, 0, 0.05);
+}
+
+.text {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-weight: 700;
+}
+
+.subheading {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.emailInput {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid rgba(255, 102, 0, 0.4);
+  border-radius: 3px;
+  width: 210px;
+}
+
+.emailInput:focus {
+  outline: none;
+  border-color: #ff6600;
+  box-shadow: 0 0 8px rgba(255, 102, 0, 0.3);
+}
+
+.subscribeButton {
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0a0a0c;
+  background: #ff6600;
+  border: 1px solid #ff6600;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.subscribeButton:hover {
+  background: #ff8533;
+}
+
+@media screen and (max-width: 768px) {
+  .signup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .emailInput {
+    flex: 1;
+    width: auto;
+  }
+}

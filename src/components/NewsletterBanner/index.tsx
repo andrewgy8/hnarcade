@@ -24,7 +24,7 @@ export default function NewsletterBanner(): JSX.Element | null {
   return (
     <div className={styles.banner}>
       <p className={styles.bannerText}>
-        The week's best indie games from Hacker News
+        The month's best indie games from Hacker News
       </p>
       <form
         action="https://buttondown.email/api/emails/embed-subscribe/andrewgy8"

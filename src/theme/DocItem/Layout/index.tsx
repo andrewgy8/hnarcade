@@ -17,6 +17,7 @@ import DocItemContent from '@theme/DocItem/Content';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import ContentVisibility from '@theme/ContentVisibility';
 import { trackGameView } from '@site/src/utils/analytics';
+import GameNewsletterSignup from '@site/src/components/GameNewsletterSignup';
 import styles from './styles.module.css';
 
 function isExternalUrl(url: string): boolean {
@@ -67,6 +68,7 @@ function GameScreenshot() {
 export default function DocItemLayout({ children }: { children: React.ReactNode }) {
   const docTOC = useDocTOC();
   const { metadata } = useDoc();
+  const isGamePage = metadata.id.startsWith('games/');
 
   // Track game views
   useEffect(() => {
@@ -88,6 +90,7 @@ export default function DocItemLayout({ children }: { children: React.ReactNode 
             <GameScreenshot />
             {docTOC.mobile}
             <DocItemContent>{children}</DocItemContent>
+            {isGamePage && <GameNewsletterSignup gameTitle={metadata.title} />}
             <DocItemFooter />
           </article>
           <DocItemPaginator />
