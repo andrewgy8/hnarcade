@@ -1,15 +1,16 @@
 ---
-title: "Puzzle Air"
+title: Puzzle Lair
 tags: [browser, free]
-description: "Got sick of ads, so I made my own logic puzzle site."
+description: Got sick of ads, so I made my own logic puzzle site.
 dateAdded: 2026-06-29
 submissionMethod: scraped
 hnId: 48629213
 points: 251
 sidebar_position: 67
+screenshot: /img/games/puzzle-air.png
 ---
 
-# Puzzle Air
+# Puzzle Lair
 
 | | |
 |---|---|
