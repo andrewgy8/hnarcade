@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family='system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif'>
+<rect width="1200" height="675" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="6" fill="#ff6600"/>
+<text x="60" y="78" font-size="38" font-weight="700" fill="#191919">More developers say they built it with AI</text>
+<text x="60" y="118" font-size="22" fill="#666666">Share of Show HN game posts whose text says the game was built with AI tools.</text>
+<line x1="200" x2="1000" y1="520" y2="520" stroke="#c2c2c2"/><path d="M290,520.0 V309.5 Q290,305.5 294,305.5 H506 Q510,305.5 510,309.5 V520.0 Z" fill="#ff6600"/><text x="400.0" y="291.5" font-size="40" font-weight="800" fill="#191919" text-anchor="middle">26%</text><text x="400.0" y="554" font-size="22" fill="#666666" text-anchor="middle">Jan–Jun 2026 (111 posts)</text><path d="M680,520.0 V260.0 Q680,256.0 684,256.0 H896 Q900,256.0 900,260.0 V520.0 Z" fill="#ff6600"/><text x="790.0" y="242.0" font-size="40" font-weight="800" fill="#191919" text-anchor="middle">32%</text><text x="790.0" y="554" font-size="22" fill="#666666" text-anchor="middle">Jul–Nov 2026 (98 posts)</text>
+<text x="60" y="645" font-size="15" fill="#666666">Source: HN Arcade analysis of 209 Show HN game posts from 2026 that reached 5+ points. hnarcade.com</text>
+<text x="1140" y="645" font-size="15" font-weight="700" fill="#ff6600" text-anchor="end">The HN Arcade</text>
+</svg>

@@ -239,3 +239,17 @@
     display: none;
   }
 }
+
+.articleLink {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0 1rem;
+  color: #ff8533;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.articleLink:hover {
+  color: #ffa366;
+}

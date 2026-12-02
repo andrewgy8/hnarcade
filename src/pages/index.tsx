@@ -41,6 +41,9 @@ function HomepageHeader() {
             Submit a Game
           </Link>
         </div>
+        <Link className={styles.articleLink} to="/year-one">
+          New: A year of Show HN games, and the top 5 of 2026 &rarr;
+        </Link>
       </div>
     </header>
   );

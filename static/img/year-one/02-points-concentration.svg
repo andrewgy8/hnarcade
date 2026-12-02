@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family='system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif'>
+<rect width="1200" height="675" fill="#ffffff"/>
+<rect x="0" y="0" width="1200" height="6" fill="#ff6600"/>
+<text x="60" y="78" font-size="38" font-weight="700" fill="#191919">A handful of games take most of the attention</text>
+<text x="60" y="118" font-size="22" fill="#666666">Median post: 9 points. The top tenth collected nearly two thirds of everything.</text>
+<text x="60" y="270" font-size="120" font-weight="800" fill="#ff6600">65%</text><text x="330" y="222" font-size="26" fill="#191919">of all HN points went to the</text><text x="330" y="262" font-size="26" fill="#191919" font-weight="700">top 10% of game posts (21 games)</text><path d="M60,330 H757.0 Q761.0,330 761.0,334 V396 Q761.0,400 757.0,400 H60 Z" fill="#ff6600"/><rect x="763.0" y="330" width="377.0" height="70" rx="4" fill="#ffc7a3"/><text x="80" y="376" font-size="24" font-weight="700" fill="#ffffff">Top 21 posts · 65%</text><text x="782.0" y="376" font-size="24" font-weight="700" fill="#191919">Other 188 · 35%</text><text x="60" y="470" font-size="22" fill="#666666">Biggest launches of 2026: Mvidia (964), Permit Pending (941), Lend Me Your Ears (565)</text>
+<text x="60" y="645" font-size="15" fill="#666666">Source: HN Arcade analysis of 209 Show HN game posts from 2026 that reached 5+ points. hnarcade.com</text>
+<text x="1140" y="645" font-size="15" font-weight="700" fill="#ff6600" text-anchor="end">The HN Arcade</text>
+</svg>
