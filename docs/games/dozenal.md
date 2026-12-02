@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 49067632
 points: 16
 screenshot: /img/games/dozenal.png
-sidebar_position: 274
+sidebar_position: 215
 ---
 
 # Dozenal

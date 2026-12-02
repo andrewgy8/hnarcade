@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 49103612
 points: 11
 screenshot: /img/games/replicant-space.png
-sidebar_position: 216
+sidebar_position: 5
 ---
 
 # Replicant Space

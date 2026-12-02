@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 48889064
 points: 10
 screenshot: /img/games/loot-raiders.png
-sidebar_position: 35
+sidebar_position: 84
 ---
 
 # Loot Raiders
