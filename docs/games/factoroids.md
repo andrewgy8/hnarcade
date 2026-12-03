@@ -7,7 +7,7 @@ dateAdded: 2026-11-27
 submissionMethod: manual
 hnId: 50664718
 points: 1
-sidebar_position: 25
+sidebar_position: 229
 ---
 
 # Factoroids
