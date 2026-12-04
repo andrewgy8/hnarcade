@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 49931993
 points: 93
 screenshot: /img/games/against-all-odds.png
-sidebar_position: 132
+sidebar_position: 256
 ---
 
 # Against All Odds

@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50693207
 points: 86
 screenshot: /img/games/gully-cricket.png
-sidebar_position: 35
+sidebar_position: 85
 ---
 
 # Gully Cricket

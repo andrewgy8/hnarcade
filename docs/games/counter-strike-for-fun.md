@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50124893
 points: 5
 screenshot: /img/games/counter-strike-for-fun.png
-sidebar_position: 203
+sidebar_position: 205
 ---
 
 # Counter Strike for Fun

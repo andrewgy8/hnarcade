@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50257959
 points: 5
 screenshot: /img/games/diagonals-diago.png
-sidebar_position: 283
+sidebar_position: 76
 ---
 
 # Diagonals (Diago)
