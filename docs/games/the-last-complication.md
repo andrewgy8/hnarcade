@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50511718
 points: 75
 screenshot: /img/games/the-last-complication.png
-sidebar_position: 150
+sidebar_position: 216
 ---
 
 # The Last Complication

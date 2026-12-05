@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50433154
 points: 7
 screenshot: /img/games/totle.png
-sidebar_position: 197
+sidebar_position: 119
 ---
 
 # Totle
