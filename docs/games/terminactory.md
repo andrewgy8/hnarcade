@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50497132
 points: 173
 screenshot: /img/games/terminactory.png
-sidebar_position: 28
+sidebar_position: 248
 ---
 
 # Terminactory

@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50305218
 points: 37
 screenshot: /img/games/sketch-stadium.png
-sidebar_position: 156
+sidebar_position: 66
 ---
 
 # Sketch Stadium
