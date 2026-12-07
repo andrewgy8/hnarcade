@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50235012
 points: 5
 screenshot: /img/games/zubspace-gg.png
-sidebar_position: 61
+sidebar_position: 243
 ---
 
 # Zubspace.gg

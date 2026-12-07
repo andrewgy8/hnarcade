@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 49582075
 points: 6
 screenshot: /img/games/blocknado.png
-sidebar_position: 6
+sidebar_position: 48
 ---
 
 # Blocknado
