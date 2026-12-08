@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 49067672
 points: 0
 screenshot: /img/games/magnitudle.png
-sidebar_position: 38
+sidebar_position: 204
 ---
 
 # Magnitudle

@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50606209
 points: 11
 screenshot: /img/games/thane-s-quest.png
-sidebar_position: 177
+sidebar_position: 107
 ---
 
 # Thane's Quest

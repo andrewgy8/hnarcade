@@ -7,7 +7,7 @@ dateAdded: 2026-12-07
 submissionMethod: scraped
 hnId: 47218252
 points: 2
-sidebar_position: 232
+sidebar_position: 166
 ---
 
 # Inselnova
