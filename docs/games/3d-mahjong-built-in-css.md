@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 47111981
 points: 129
 screenshot: /img/games/3d-mahjong-built-in-css.png
-sidebar_position: 224
+sidebar_position: 236
 ---
 
 # 3D Mahjong, Built in CSS

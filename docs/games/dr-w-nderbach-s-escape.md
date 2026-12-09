@@ -7,7 +7,7 @@ dateAdded: 2026-12-03
 submissionMethod: scraped
 hnId: 50550234
 points: 6
-sidebar_position: 281
+sidebar_position: 120
 ---
 
 # Dr. Wünderbach's Escape
