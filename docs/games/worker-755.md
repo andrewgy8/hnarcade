@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50599762
 points: 311
 screenshot: /img/games/worker-755.png
-sidebar_position: 146
+sidebar_position: 152
 ---
 
 # Worker 755

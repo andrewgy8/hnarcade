@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50628576
 points: 5
 screenshot: /img/games/magic-carpet-city.png
-sidebar_position: 52
+sidebar_position: 17
 ---
 
 # Magic Carpet City
