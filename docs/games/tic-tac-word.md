@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 47403343
 points: 6
 screenshot: /img/games/tic-tac-word.png
-sidebar_position: 197
+sidebar_position: 276
 ---
 
 # Tic-Tac-Word

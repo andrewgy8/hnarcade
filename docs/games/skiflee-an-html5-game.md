@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 47621557
 points: 7
 screenshot: /img/games/skiflee-an-html5-game.png
-sidebar_position: 221
+sidebar_position: 279
 ---
 
 # SkiFlee (an HTML5 game)
