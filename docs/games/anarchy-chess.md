@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50511628
 points: 5
 screenshot: /img/games/anarchy-chess.png
-sidebar_position: 185
+sidebar_position: 2
 ---
 
 # Anarchy Chess
