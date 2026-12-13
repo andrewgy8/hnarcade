@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 48797346
 points: 5
 screenshot: /img/games/3-6-9-commander.png
-sidebar_position: 268
+sidebar_position: 276
 ---
 
 # 3·6·9 COMMANDER

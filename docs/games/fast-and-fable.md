@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50713782
 points: 5
 screenshot: /img/games/fast-and-fable.png
-sidebar_position: 74
+sidebar_position: 19
 ---
 
 # Fast and Fable
