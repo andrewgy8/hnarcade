@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50170593
 points: 752
 screenshot: /img/games/permit-pending.png
-sidebar_position: 290
+sidebar_position: 107
 ---
 
 # Permit Pending
