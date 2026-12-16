@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50327582
 points: 5
 screenshot: /img/games/lightyears-home.png
-sidebar_position: 274
+sidebar_position: 155
 ---
 
 # Lightyears Home

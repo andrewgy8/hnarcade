@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50305320
 points: 85
 screenshot: /img/games/catcopter.png
-sidebar_position: 142
+sidebar_position: 12
 ---
 
 # Catcopter
