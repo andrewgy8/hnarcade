@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 48773232
 points: 5
 screenshot: /img/games/letterphile.png
-sidebar_position: 82
+sidebar_position: 24
 ---
 
 # Letterphile

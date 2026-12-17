@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 49717488
 points: 6
 screenshot: /img/games/deadspeaker-inc.png
-sidebar_position: 28
+sidebar_position: 283
 ---
 
 # deadSPEAKER, inc.
