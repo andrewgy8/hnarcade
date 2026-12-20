@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50658574
 points: 5
 screenshot: /img/games/pocket-garden.png
-sidebar_position: 58
+sidebar_position: 152
 ---
 
 # Pocket Garden
