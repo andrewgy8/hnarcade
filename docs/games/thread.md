@@ -7,7 +7,7 @@ dateAdded: 2026-12-11
 submissionMethod: scraped
 hnId: 50808040
 points: 1
-sidebar_position: 195
+sidebar_position: 153
 ---
 
 # Thread
