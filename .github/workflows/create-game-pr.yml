@@ -9,7 +9,11 @@ jobs:
     if: >-
       github.event.action == 'labeled' &&
       github.event.label.name == 'reviewed' &&
-      contains(github.event.issue.labels.*.name, 'game-submission')
+      contains(github.event.issue.labels.*.name, 'game-submission') &&
+      !contains(github.event.issue.labels.*.name, 'not-a-game')
+    concurrency:
+      group: game-submission-${{ github.event.issue.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -51,7 +55,25 @@ jobs:
               return /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
             };
 
-            const gameName = data['game-name'];
+            // The reviewed form field, not the guessed headline or issue subject,
+            // is the single source of truth. Reject a stale approval snapshot.
+            const issueRef = {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            };
+            const { data: issue } = await github.rest.issues.get(issueRef);
+            const currentLabels = issue.labels.map(l => l.name);
+            if (issue.state !== 'open' || !currentLabels.includes('reviewed') ||
+                !currentLabels.includes('game-submission') || currentLabels.includes('not-a-game') ||
+                issue.body !== context.payload.issue.body) {
+              throw new Error('Submission changed or is not approved. Review it and reapply the reviewed label.');
+            }
+            const gameName = (data['game-name'] || '').trim();
+            if (!gameName || /[\p{Cc}\p{Cf}]/u.test(gameName) || ['_no response_', 'name needs review'].includes(gameName.toLowerCase())) {
+              throw new Error('Game Name must be a nonempty single-line name.');
+            }
+            const markdownName = gameName.replace(/[\\`*_[\]{}<>|]/g, '\\$&');
             const playUrl = normalizeUrl(data['play-url']);
             const hnThread = data['hn-thread'];
             const authorName = data['author-name'];
@@ -85,6 +107,8 @@ jobs:
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, '-')
               .replace(/^-|-$/g, '');
+
+            if (!slug) throw new Error('Game Name must contain a letter or digit usable in the slug.');
 
             // Parse tags (comma-separated from multi-select dropdown)
             const tagList = tags.split(',').map(t => t.trim()).filter(Boolean);
@@ -131,7 +155,7 @@ jobs:
             // Build the markdown content (screenshot will be added after capture)
             const lines = [
               '---',
-              `title: "${gameName.replace(/"/g, '\\"')}"`,
+              `title: ${JSON.stringify(gameName)}`,
               `tags: [${tagsYaml}]`,
               `description: "${shortDesc.replace(/"/g, '\\"')}"`,
               ...(screenshotUrl ? [`screenshot: "${screenshotUrl}"`] : []),
@@ -141,13 +165,13 @@ jobs:
               ...(hnId ? [`points: ${points}`] : []),
               '---',
               '',
-              `# ${gameName}`,
+              `# ${markdownName}`,
               '',
               '| | |',
               '|---|---|',
               `| **Author** | ${authorCell} |`,
               `| **Play** | [${playDisplay}](${playUrl}) |`,
-              `| **HN Thread** | [Show HN: ${gameName}](${hnThread}) |`,
+              `| **HN Thread** | [Show HN: ${markdownName}](${hnThread}) |`,
             ];
 
             if (sourceRow) {
@@ -165,10 +189,17 @@ jobs:
 
             const content = lines.join('\n');
             const filePath = path.join('docs', 'games', `${slug}.md`);
-            fs.writeFileSync(filePath, content);
+            // Do not replace an already published game with the same slug.
+            fs.writeFileSync(filePath, content, { flag: 'wx' });
+
+            const issueTitle = `[Game]: ${gameName}`;
+            if (issue.title !== issueTitle) {
+              await github.rest.issues.update({ ...issueRef, title: issueTitle });
+            }
 
             core.setOutput('slug', slug);
             core.setOutput('game-name', gameName);
+            core.setOutput('markdown-name', markdownName);
             core.setOutput('play-url', playUrl);
             core.setOutput('has-screenshot', screenshotUrl ? 'true' : 'false');
         env:
@@ -242,10 +273,10 @@ jobs:
           commit-message: "Add game: ${{ steps.generate.outputs.game-name }}"
           title: "Add game: ${{ steps.generate.outputs.game-name }}"
           body: |
-            Adds **${{ steps.generate.outputs.game-name }}** to the game directory.
+            Adds **${{ steps.generate.outputs.markdown-name }}** to the game directory.
 
             Closes #${{ github.event.issue.number }}
-          branch: "add-game/${{ steps.generate.outputs.slug }}"
+          branch: "add-game/issue-${{ github.event.issue.number }}"
           base: main
 
       - name: Comment on issue

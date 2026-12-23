@@ -24,6 +24,7 @@ import { join } from "node:path";
 import { execSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline";
+import { reviewCandidate, formatGameReview, existingIssueIndex, issueAlreadyExists } from "./game-submission.mjs";
 
 // ---------------------------------------------------------------------------
 // CLI flags
@@ -116,40 +117,19 @@ function normalizeUrl(url) {
 // 2. Check GitHub issues (open and closed) to avoid duplicates
 // ---------------------------------------------------------------------------
 
-function getExistingIssueTitles(forceCheck = false) {
-  if (DRY_RUN && !forceCheck) return new Set();
+function getExistingIssues(forceCheck = false) {
+  if (DRY_RUN && !forceCheck) return existingIssueIndex([]);
 
-  const titles = new Set();
-
-  // Check game-submission labeled issues
-  try {
+  const issues = [];
+  for (const label of ["game-submission", "not-a-game"]) {
+    // Names are edited during review; the original HN item ID is stable.
     const raw = execSync(
-      'gh issue list --label game-submission --state all --json title --limit 200',
-      { encoding: "utf-8", stdio: ["pipe", "pipe", "pipe"] },
+      `gh issue list --label ${label} --state all --json title,body --limit 1000`,
+      { encoding: "utf-8", maxBuffer: 8 * 1024 * 1024, stdio: ["pipe", "pipe", "pipe"] },
     );
-    const issues = JSON.parse(raw);
-    for (const i of issues) {
-      titles.add(i.title.toLowerCase());
-    }
-  } catch (err) {
-    console.warn("Warning: could not fetch game-submission issues:", err.message);
+    issues.push(...JSON.parse(raw));
   }
-
-  // Also check not-a-game labeled issues (rejected games)
-  try {
-    const raw = execSync(
-      'gh issue list --label not-a-game --state all --json title --limit 200',
-      { encoding: "utf-8", stdio: ["pipe", "pipe", "pipe"] },
-    );
-    const issues = JSON.parse(raw);
-    for (const i of issues) {
-      titles.add(i.title.toLowerCase());
-    }
-  } catch (err) {
-    console.warn("Warning: could not fetch not-a-game issues:", err.message);
-  }
-
-  return titles;
+  return existingIssueIndex(issues);
 }
 
 // ---------------------------------------------------------------------------
@@ -357,7 +337,7 @@ async function searchHNArchive(monthStr) {
 // 4. Filter & deduplicate candidates
 // ---------------------------------------------------------------------------
 
-function filterCandidates(hits, dedupIndex, existingIssueTitles) {
+function filterCandidates(hits, dedupIndex, existingIssues) {
   const seen = new Set(); // dedup within batch by objectID
   const candidates = [];
 
@@ -382,10 +362,9 @@ function filterCandidates(hits, dedupIndex, existingIssueTitles) {
     // Dedup against existing games by play URL
     if (dedupIndex.playUrls.has(normalizeUrl(url))) continue;
 
-    // Dedup against existing issue titles (open and closed)
+    // Dedup against existing issues (open and closed), including renamed ones.
     const gameName = extractGameName(title);
-    const issueTitleLower = `[game]: ${gameName}`.toLowerCase();
-    if (existingIssueTitles.has(issueTitleLower)) continue;
+    if (issueAlreadyExists({ id, gameName }, existingIssues)) continue;
 
     candidates.push({
       id,
@@ -417,6 +396,7 @@ function printCandidate(c) {
   console.log(`    URL:    ${c.url}`);
   console.log(`    HN:     ${c.hnUrl}`);
   console.log(`    Points: ${c.points}  Author: ${c.author}`);
+  console.log(formatGameReview(c));
   console.log();
 }
 
@@ -461,6 +441,8 @@ function createIssue(c, isArchive = false) {
     `### Description`,
     ``,
     `${cleanTitle}.${archiveNote}`,
+    ``,
+    formatGameReview(c),
   ].join("\n");
 
   const issueTitle = `[Game]: ${c.gameName}`;
@@ -512,10 +494,8 @@ async function runArchiveMode() {
   );
 
   // Check existing issues (always needed in archive mode to filter out rejected/existing games)
-  const existingIssueTitles = getExistingIssueTitles(true);
-  if (existingIssueTitles.size > 0) {
-    console.log(`Existing issues: ${existingIssueTitles.size}`);
-  }
+  const existingIssues = getExistingIssues(true);
+  console.log(`Existing HN issue IDs: ${existingIssues.hnIds.size}`);
   console.log();
 
   // Search archive
@@ -532,8 +512,7 @@ async function runArchiveMode() {
   const newCandidates = candidates.filter((c) => {
     if (dedupIndex.hnIds.has(c.id)) return false;
     if (dedupIndex.playUrls.has(normalizeUrl(c.url))) return false;
-    const issueTitleLower = `[game]: ${c.gameName}`.toLowerCase();
-    if (existingIssueTitles.has(issueTitleLower)) return false;
+    if (issueAlreadyExists(c, existingIssues)) return false;
     return true;
   });
 
@@ -547,11 +526,11 @@ async function runArchiveMode() {
   }
 
   // Show top 5 candidates
-  const top5 = newCandidates.slice(0, 5).map((c, i) => ({
-    ...c,
+  const top5 = await Promise.all(newCandidates.slice(0, 5).map(async (c, i) => ({
+    ...await reviewCandidate(c),
     archiveMonth: displayMonth,
     number: i + 1,
-  }));
+  })));
 
   console.log(`📚 Top ${top5.length} candidates from ${displayMonth}:`);
   console.log();
@@ -560,6 +539,7 @@ async function runArchiveMode() {
     console.log(`  [${c.number}] ${c.gameName}`);
     console.log(`      URL:    ${c.url}`);
     console.log(`      HN:     ${c.hnUrl} (${c.points} points)`);
+    console.log(formatGameReview(c));
     console.log();
   }
 
@@ -648,9 +628,9 @@ async function runNormalMode() {
   );
 
   // Step 2: check existing issues
-  const existingIssueTitles = getExistingIssueTitles();
+  const existingIssues = getExistingIssues();
   if (!DRY_RUN) {
-    console.log(`Existing game-submission issues: ${existingIssueTitles.size}`);
+    console.log(`Existing HN issue IDs: ${existingIssues.hnIds.size}`);
   }
 
   // Step 3: query HN
@@ -664,7 +644,7 @@ async function runNormalMode() {
   console.log(`Fetched ${allHits.length} total hits from HN API`);
 
   // Step 4: filter & dedup
-  const candidates = filterCandidates(allHits, dedupIndex, existingIssueTitles);
+  const candidates = filterCandidates(allHits, dedupIndex, existingIssues);
   console.log(`Found ${candidates.length} new candidate(s)`);
   console.log();
 
@@ -674,7 +654,8 @@ async function runNormalMode() {
   }
 
   // Step 5: output
-  for (const c of candidates) {
+  for (const candidate of candidates) {
+    const c = await reviewCandidate(candidate);
     if (DRY_RUN) {
       printCandidate(c);
     } else {

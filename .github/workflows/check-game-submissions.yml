@@ -1,0 +1,23 @@
+name: Check game submissions
+on:
+  pull_request:
+    paths:
+      - 'scripts/game-submission*.mjs'
+      - 'scripts/scrape-hn.mjs'
+      - 'scripts/submit-from-hn.mjs'
+      - '.github/ISSUE_TEMPLATE/submit-game.yml'
+      - '.github/workflows/create-game-pr.yml'
+      - '.github/workflows/check-game-submissions.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test scripts/game-submission.test.mjs

@@ -11,6 +11,7 @@
 import { execSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
+import { reviewCandidate, formatGameReview } from "./game-submission.mjs";
 
 // ---------------------------------------------------------------------------
 // CLI args
@@ -90,17 +91,6 @@ async function fetchHnItem(id) {
 }
 
 // ---------------------------------------------------------------------------
-// Extract game name from title
-// ---------------------------------------------------------------------------
-
-function extractGameName(title) {
-  // Remove "Show HN: " prefix and any trailing description after " – " or " - "
-  let name = title.replace(/^Show HN:\s*/i, "");
-  name = name.split(/\s[–—-]\s/)[0].trim();
-  return name;
-}
-
-// ---------------------------------------------------------------------------
 // Create GitHub issue
 // ---------------------------------------------------------------------------
 
@@ -108,8 +98,9 @@ function shellEscape(s) {
   return `'${s.replace(/'/g, "'\\''")}'`;
 }
 
-function createIssue(item) {
-  const gameName = extractGameName(item.title);
+async function createIssue(item) {
+  const candidate = await reviewCandidate(item);
+  const { gameName } = candidate;
   const hnUrl = `https://news.ycombinator.com/item?id=${item.id}`;
 
   const body = [
@@ -144,6 +135,8 @@ function createIssue(item) {
     `### Description`,
     ``,
     `${item.title}. Discovered via HN.`,
+    ``,
+    formatGameReview(candidate),
   ].join("\n");
 
   const issueTitle = `[Game]: ${gameName}`;
@@ -201,7 +194,7 @@ async function main() {
     console.warn("Warning: This HN post has no URL. The game may be a text post or Ask HN.");
   }
 
-  createIssue(item);
+  await createIssue(item);
 }
 
 main().catch((err) => {
