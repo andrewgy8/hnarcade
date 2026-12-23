@@ -7,6 +7,7 @@ body:
     id: game-name
     attributes:
       label: Game Name
+      description: "Maintainers: confirm or correct this name before applying the reviewed label. It is the canonical name used in the issue, PR and game page."
       placeholder: e.g. Sandspiel
     validations:
       required: true
@@ -87,3 +88,10 @@ body:
       placeholder: A short description of the game...
     validations:
       required: true
+  - type: textarea
+    id: automated-review
+    attributes:
+      label: Automated Review
+      description: Optional scraper evidence and review flags (not published in the game page).
+    validations:
+      required: false
