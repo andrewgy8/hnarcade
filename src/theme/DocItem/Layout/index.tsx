@@ -16,7 +16,8 @@ import DocItemTOCDesktop from '@theme/DocItem/TOC/Desktop';
 import DocItemContent from '@theme/DocItem/Content';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import ContentVisibility from '@theme/ContentVisibility';
-import { trackGameView } from '@site/src/utils/analytics';
+import {RelatedGames} from '@site/src/components/GameShelf';
+import { trackEvent, trackGameView } from '@site/src/utils/analytics';
 import GameNewsletterSignup from '@site/src/components/GameNewsletterSignup';
 import styles from './styles.module.css';
 
@@ -59,7 +60,7 @@ function GameScreenshot() {
         src={screenshotUrl}
         alt={`${metadata.title} screenshot`}
         className={styles.screenshot}
-        loading="lazy"
+        loading="eager"
       />
     </div>
   );
@@ -70,13 +71,24 @@ export default function DocItemLayout({ children }: { children: React.ReactNode 
   const { metadata } = useDoc();
   const isGamePage = metadata.id.startsWith('games/');
 
-  // Track game views
   useEffect(() => {
-    // Only track pages under /games/ route (not "How It Works" or other pages)
-    if (metadata.permalink.startsWith('/games/') && !metadata.permalink.includes('/tags')) {
-      trackGameView(metadata.title, metadata.permalink);
+    if (isGamePage) trackGameView(metadata.title, metadata.permalink);
+  }, [isGamePage, metadata.title, metadata.permalink]);
+
+  function trackPlay(event: React.MouseEvent<HTMLElement>) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>('a.arcade-play')
+      : null;
+    if (link) {
+      trackEvent('play_game', {
+        game_title: metadata.title,
+        game_path: metadata.permalink,
+        game_domain: link.hostname,
+        transport_type: 'beacon',
+      });
     }
-  }, [metadata.title, metadata.permalink]);
+  }
 
   return (
     <div className="row">
@@ -84,16 +96,19 @@ export default function DocItemLayout({ children }: { children: React.ReactNode 
         <ContentVisibility metadata={metadata} />
         <DocVersionBanner />
         <div className={styles.docItemContainer}>
-          <article>
+          <article
+            onClick={isGamePage ? trackPlay : undefined}
+            onAuxClick={isGamePage ? trackPlay : undefined}>
             <DocBreadcrumbs />
             <DocVersionBadge />
             <GameScreenshot />
             {docTOC.mobile}
             <DocItemContent>{children}</DocItemContent>
+            {isGamePage && <RelatedGames id={metadata.id} />}
             {isGamePage && <GameNewsletterSignup gameTitle={metadata.title} />}
             <DocItemFooter />
           </article>
-          <DocItemPaginator />
+          {!isGamePage && <DocItemPaginator />}
         </div>
       </div>
       {docTOC.desktop && <div className="col col--3">{docTOC.desktop}</div>}

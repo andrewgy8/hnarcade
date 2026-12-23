@@ -25,6 +25,8 @@ const config: Config = {
     locales: ['en'],
   },
 
+  plugins: [require.resolve('./plugins/arcade.cjs')],
+
   presets: [
     [
       'classic',
@@ -33,6 +35,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           routeBasePath: 'games',
           path: 'docs',
+          remarkPlugins: [require('./plugins/play-link.cjs')],
           tagsBasePath: 'tags',
           editUrl: 'https://github.com/andrewgy8/hnarcade/edit/main/',
           async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {

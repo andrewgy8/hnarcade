@@ -1,21 +1,26 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useAllDocsData} from '@docusaurus/plugin-content-docs/client';
+import {useHistory} from '@docusaurus/router';
+import GameShelf, {useGames} from '@site/src/components/GameShelf';
+import {featured, type Game} from '@site/src/utils/discovery';
+import {trackEvent} from '@site/src/utils/analytics';
 import Layout from '@theme/Layout';
 
 import styles from './index.module.css';
 
-// Rounded down to the nearest 10 so the hero reads "270+" rather than an exact figure.
-function useRoundedGameCount(): number {
-  const docs = useAllDocsData().default.versions[0].docs;
-  const count = docs.filter((doc) => doc.id.startsWith('games/')).length;
-  return Math.floor(count / 10) * 10;
-}
-
-function HomepageHeader() {
+function HomepageHeader({games}: {games: Game[]}) {
   const {siteConfig} = useDocusaurusContext();
-  const gameCount = useRoundedGameCount();
+  const history = useHistory();
+  const gameCount = Math.floor(games.length / 10) * 10;
+  function surprise() {
+    const game = games[Math.floor(Math.random() * games.length)];
+    if (!game) return;
+    trackEvent('select_game', {
+      source: 'surprise', game_path: game.path, game_title: game.title,
+    });
+    history.push(game.path);
+  }
   return (
     <header className={styles.heroBanner}>
       {/* decorative corner brackets */}
@@ -35,6 +40,10 @@ function HomepageHeader() {
             to="/games/category/games">
             Browse Games
           </Link>
+          <button type="button" className={styles.arcadeButtonSecondary}
+            disabled={!games.length} onClick={surprise}>
+            Surprise me
+          </button>
           <Link
             className={styles.arcadeButtonSecondary}
             to="/games/submit">
@@ -50,11 +59,17 @@ function HomepageHeader() {
 }
 
 export default function Home(): ReactNode {
+  const games = useGames();
+  const {recent, top} = featured(games);
   return (
     <Layout
       description="A directory of games from Hacker News Show HN posts."
       wrapperClassName={styles.homepageWrapper}>
-      <HomepageHeader />
+      <HomepageHeader games={games} />
+      <main className={styles.collections}>
+        <GameShelf title="Recently added" games={recent} source="recent" />
+        <GameShelf title="Top on Hacker News" games={top} source="top" />
+      </main>
     </Layout>
   );
 }

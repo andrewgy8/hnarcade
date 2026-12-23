@@ -12,16 +12,7 @@ import type {Props} from '@theme/DocCategoryGeneratedIndexPage';
 
 import styles from './styles.module.css';
 
-// Google Analytics gtag function type
-declare global {
-  interface Window {
-    gtag?: (
-      command: string,
-      eventName: string,
-      params?: Record<string, any>
-    ) => void;
-  }
-}
+import {trackEvent} from '@site/src/utils/analytics';
 
 function DocCategoryGeneratedIndexPageMetadata({
   categoryGeneratedIndex,
@@ -67,38 +58,22 @@ function DocCategoryGeneratedIndexPageContent({
     return [];
   });
 
-  // Save sort preference to localStorage and track with Google Analytics
+  // Only explicit changes are events. Mounting and restoring preferences are silent.
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('gamesSortMode', sortMode);
-
-      // Track sort mode change with Google Analytics
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'sort_games', {
-          event_category: 'Games',
-          event_label: sortMode,
-          sort_mode: sortMode,
-        });
-      }
-    }
+    localStorage.setItem('gamesSortMode', sortMode);
   }, [sortMode]);
 
-  // Save tag selection to localStorage and track with Google Analytics
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('gamesSelectedTags', JSON.stringify(selectedTags));
-
-      // Track tag filter changes with Google Analytics
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'filter_games', {
-          event_category: 'Games',
-          event_label: selectedTags.length > 0 ? selectedTags.join(',') : 'none',
-          selected_tags: selectedTags,
-          filter_count: selectedTags.length,
-        });
-      }
-    }
+    localStorage.setItem('gamesSelectedTags', JSON.stringify(selectedTags));
   }, [selectedTags]);
+
+  function changeSort(next: SortMode) {
+    if (next === sortMode) return;
+    setSortMode(next);
+    trackEvent('sort_games', {
+      event_category: 'Games', event_label: next, sort_mode: next,
+    });
+  }
 
   // Extract all unique tags from all games
   const allTags = useMemo(() => {
@@ -112,29 +87,25 @@ function DocCategoryGeneratedIndexPageContent({
     return Array.from(tagSet).sort();
   }, [category.items]);
 
-  // Toggle tag selection
-  const toggleTag = (tag: string) => {
-    setSelectedTags((prev) => {
-      if (prev.includes(tag)) {
-        return prev.filter((t) => t !== tag);
-      } else {
-        return [...prev, tag];
-      }
+  function toggleTag(tag: string) {
+    const next = selectedTags.includes(tag)
+      ? selectedTags.filter(t => t !== tag)
+      : [...selectedTags, tag];
+    setSelectedTags(next);
+    const label = next.join(',') || 'none';
+    trackEvent('filter_games', {
+      event_category: 'Games', event_label: label, selected_tags: label,
+      filter_count: next.length,
     });
-  };
+  }
 
-  // Clear all tag filters
-  const clearTagFilters = () => {
-    // Track clear action with Google Analytics
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('event', 'clear_filters', {
-        event_category: 'Games',
-        event_label: 'clear_all',
-        previous_filter_count: selectedTags.length,
-      });
-    }
+  function clearTagFilters() {
+    trackEvent('clear_filters', {
+      event_category: 'Games', event_label: 'clear_all',
+      previous_filter_count: selectedTags.length,
+    });
     setSelectedTags([]);
-  };
+  }
 
   // Filter and sort items based on current mode
   const sortedItems = useMemo(() => {
@@ -256,21 +227,21 @@ function DocCategoryGeneratedIndexPageContent({
         <span className={styles.sortLabel}>Sort by:</span>
         <button
           className={sortMode === 'default' ? styles.sortButtonActive : styles.sortButton}
-          onClick={() => setSortMode('default')}
+          onClick={() => changeSort('default')}
           aria-pressed={sortMode === 'default'}
         >
           Default
         </button>
         <button
           className={sortMode === 'date' ? styles.sortButtonActive : styles.sortButton}
-          onClick={() => setSortMode('date')}
+          onClick={() => changeSort('date')}
           aria-pressed={sortMode === 'date'}
         >
           Most Recent
         </button>
         <button
           className={sortMode === 'popular' ? styles.sortButtonActive : styles.sortButton}
-          onClick={() => setSortMode('popular')}
+          onClick={() => changeSort('popular')}
           aria-pressed={sortMode === 'popular'}
         >
           HN Ranking
@@ -279,13 +250,7 @@ function DocCategoryGeneratedIndexPageContent({
           className={sortMode === 'alphabetical' || sortMode === 'alphabeticalDesc' ? styles.sortButtonActive : styles.sortButton}
           onClick={() => {
             // Toggle between A-Z and Z-A
-            if (sortMode === 'alphabetical') {
-              setSortMode('alphabeticalDesc');
-            } else if (sortMode === 'alphabeticalDesc') {
-              setSortMode('alphabetical');
-            } else {
-              setSortMode('alphabetical');
-            }
+            changeSort(sortMode === 'alphabetical' ? 'alphabeticalDesc' : 'alphabetical');
           }}
           aria-pressed={sortMode === 'alphabetical' || sortMode === 'alphabeticalDesc'}
         >
