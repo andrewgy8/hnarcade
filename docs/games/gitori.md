@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 47794703
 points: 5
 screenshot: /img/games/gitori.png
-sidebar_position: 235
+sidebar_position: 188
 ---
 
 # Gitori

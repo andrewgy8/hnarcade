@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50358352
 points: 128
 screenshot: /img/games/uncracked-city.png
-sidebar_position: 167
+sidebar_position: 67
 ---
 
 # Uncracked City

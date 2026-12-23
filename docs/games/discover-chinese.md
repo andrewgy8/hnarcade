@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50318041
 points: 5
 screenshot: /img/games/discover-chinese.png
-sidebar_position: 64
+sidebar_position: 120
 ---
 
 # 探 Discover Chinese
