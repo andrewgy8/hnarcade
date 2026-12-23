@@ -1,0 +1,26 @@
+name: Check game discovery
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'plugins/**'
+      - 'docusaurus.config.ts'
+      - 'scripts/check-discovery.mjs'
+      - '.github/workflows/check-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-discovery.mjs

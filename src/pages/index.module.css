@@ -1,7 +1,7 @@
 .heroBanner {
   position: relative;
   overflow: hidden;
-  padding: 8rem 0 6rem;
+  padding: 4rem 0 3rem;
   text-align: center;
   background: #0a0a0c;
   /* subtle radial glow behind the content */
@@ -85,6 +85,7 @@
 }
 
 .buttons {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,6 +94,8 @@
 }
 
 .arcadeButton {
+  font-family: inherit;
+  line-height: inherit;
   display: inline-block;
   padding: 0.75rem 2rem;
   font-size: 1rem;
@@ -219,7 +222,7 @@
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 5rem 1rem 4rem;
+    padding: 2.5rem 1rem 1.5rem;
   }
 
   .heroTitle {
@@ -252,4 +255,10 @@
 
 .articleLink:hover {
   color: #ffa366;
+}
+
+.collections {
+  width: min(1120px, 92%);
+  margin: 0 auto 2rem;
+  color: #f6f6f6;
 }
