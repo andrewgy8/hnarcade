@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50682670
 points: 5
 screenshot: /img/games/end-user.png
-sidebar_position: 245
+sidebar_position: 96
 ---
 
 # END_USER
