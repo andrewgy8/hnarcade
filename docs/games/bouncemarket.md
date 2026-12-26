@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50667726
 points: 427
 screenshot: /img/games/bouncemarket.png
-sidebar_position: 70
+sidebar_position: 117
 ---
 
 # bouncemarket

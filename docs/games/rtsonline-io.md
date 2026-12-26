@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50890645
 points: 8
 screenshot: /img/games/rtsonline-io.png
-sidebar_position: 162
+sidebar_position: 160
 ---
 
 # RTSOnline.io

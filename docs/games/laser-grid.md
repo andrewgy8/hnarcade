@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50854572
 points: 178
 screenshot: /img/games/laser-grid.png
-sidebar_position: 114
+sidebar_position: 92
 ---
 
 # Laser Grid
