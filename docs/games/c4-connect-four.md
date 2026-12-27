@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 8886897
 points: 48
 screenshot: /img/games/c4-connect-four.png
-sidebar_position: 168
+sidebar_position: 10
 ---
 
 # c4 - Connect Four
