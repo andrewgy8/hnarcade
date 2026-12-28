@@ -7,6 +7,7 @@ submissionMethod: scraped
 hnId: 51041941
 points: 5
 screenshot: /img/games/santa-vs-everybody.png
+sidebar_position: 277
 ---
 
 # Santa vs Everybody

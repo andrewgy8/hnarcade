@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 51004418
 points: 5
 screenshot: /img/games/smartest-chess-country.png
-sidebar_position: 96
+sidebar_position: 221
 ---
 
 # Smartest Chess Country

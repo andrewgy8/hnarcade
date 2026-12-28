@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50968089
 points: 17
 screenshot: /img/games/bigboard-games.png
-sidebar_position: 231
+sidebar_position: 50
 ---
 
 # BIGBOARD.GAMES
