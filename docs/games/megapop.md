@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50169128
 points: 5
 screenshot: /img/games/megapop.png
-sidebar_position: 130
+sidebar_position: 240
 ---
 
 # Megapop

@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 44103839
 points: 438
 screenshot: /img/games/lazy-tetris.png
-sidebar_position: 122
+sidebar_position: 55
 ---
 
 # Lazy Tetris

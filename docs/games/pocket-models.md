@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50922709
 points: 8
 screenshot: /img/games/pocket-models.png
-sidebar_position: 279
+sidebar_position: 90
 ---
 
 # Pocket Models
