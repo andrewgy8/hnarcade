@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50904489
 points: 5
 screenshot: /img/games/easle.png
-sidebar_position: 203
+sidebar_position: 4
 ---
 
 # Easle

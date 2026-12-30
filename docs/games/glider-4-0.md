@@ -7,7 +7,7 @@ dateAdded: 2026-11-12
 submissionMethod: scraped
 hnId: 50237019
 points: 46
-sidebar_position: 104
+sidebar_position: 269
 ---
 
 # Glider 4.0

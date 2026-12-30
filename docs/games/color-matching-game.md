@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50972852
 points: 17
 screenshot: /img/games/color-matching-game.png
-sidebar_position: 137
+sidebar_position: 209
 ---
 
 # Color Matching Game
