@@ -7,6 +7,7 @@ submissionMethod: scraped
 hnId: 51073713
 points: 8
 screenshot: /img/games/chess-in-the-park.png
+sidebar_position: 78
 ---
 
 # Chess in the Park

@@ -7,6 +7,7 @@ submissionMethod: scraped
 hnId: 51115721
 points: 10
 screenshot: /img/games/immortal-rex-chess.png
+sidebar_position: 27
 ---
 
 # Immortal Rex Chess

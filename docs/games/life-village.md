@@ -7,6 +7,7 @@ submissionMethod: scraped
 hnId: 51094059
 points: 9
 screenshot: /img/games/life-village.png
+sidebar_position: 101
 ---
 
 # Life: Village

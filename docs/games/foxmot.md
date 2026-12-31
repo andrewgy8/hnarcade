@@ -7,6 +7,7 @@ submissionMethod: scraped
 hnId: 51103957
 points: 17
 screenshot: /img/games/foxmot.png
+sidebar_position: 52
 ---
 
 # Foxmot

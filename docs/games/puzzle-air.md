@@ -6,7 +6,7 @@ dateAdded: 2026-06-29
 submissionMethod: scraped
 hnId: 48629213
 points: 251
-sidebar_position: 22
+sidebar_position: 87
 screenshot: /img/games/puzzle-air.png
 ---
 
