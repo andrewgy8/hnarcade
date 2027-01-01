@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50582578
 points: 6
 screenshot: /img/games/trichroma-a-platformer-of-light.png
-sidebar_position: 35
+sidebar_position: 305
 ---
 
 # Trichroma, a Platformer of Light

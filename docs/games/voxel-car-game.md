@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50963595
 points: 20
 screenshot: /img/games/voxel-car-game.png
-sidebar_position: 274
+sidebar_position: 177
 ---
 
 # Voxel Car Game

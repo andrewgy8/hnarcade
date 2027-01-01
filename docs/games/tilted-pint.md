@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 51107279
 points: 6
 screenshot: /img/games/tilted-pint.png
-sidebar_position: 220
+sidebar_position: 269
 ---
 
 # Tilted Pint

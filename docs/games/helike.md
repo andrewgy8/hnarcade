@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 51108537
 points: 5
 screenshot: /img/games/helike.png
-sidebar_position: 258
+sidebar_position: 70
 ---
 
 # Helike
