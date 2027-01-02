@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50081240
 points: 5
 screenshot: /img/games/the-last-door.png
-sidebar_position: 94
+sidebar_position: 256
 ---
 
 # The LAST DOOR

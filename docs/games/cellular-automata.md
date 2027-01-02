@@ -3,7 +3,7 @@ title: Cellular Automata
 tags: [simulation]
 description: "Create any cellular automata with a couple lines of descriptive setup in json and watch how it evolves."
 screenshot: /img/games/cellular-automata.png
-sidebar_position: 259
+sidebar_position: 269
 dateAdded: 2026-01-29
 submissionMethod: manual
 hnId: 26466275

@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 50989471
 points: 11
 screenshot: /img/games/beyond-all-reason-web.png
-sidebar_position: 35
+sidebar_position: 4
 ---
 
 # Beyond All Reason (Web)

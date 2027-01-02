@@ -7,7 +7,7 @@ submissionMethod: scraped
 hnId: 47589735
 points: 10
 screenshot: /img/games/wageslave.png
-sidebar_position: 37
+sidebar_position: 306
 ---
 
 # Wageslave
